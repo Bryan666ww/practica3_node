@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Equipos</title>
+</head>
+<body>
+    <h1><%= (typeof accion !== 'undefined' && accion === 'editar') ? 'Editar Equipo' : 'Nuevo Equipo' %></h1>
+    
+    <form action="/equipos/<%= (typeof accion !== 'undefined' && accion === 'editar') ? 'actualizar/' + equipo.id + '?_method=PUT' : 'guardar' %>" method="POST">
+        
+        <label>Tipo de Equipo:</label>
+        <input type="text" name="tipo" value="<%= (typeof equipo !== 'undefined' && equipo && equipo.tipo_equipo) ? equipo.tipo_equipo : '' %>" required><br><br>
+
+        <label>Marca:</label>
+        <input type="text" name="marca" value="<%= (typeof equipo !== 'undefined' && equipo && equipo.marca) ? equipo.marca : '' %>" required><br><br>
+
+        <label>Número de Serie:</label>
+        <input type="text" name="numero" value="<%= (typeof equipo !== 'undefined' && equipo && equipo.numero_serie) ? equipo.numero_serie : '' %>" required><br><br>
+
+        <label>Estado Operativo:</label>
+        <input type="text" name="estado" value="<%= (typeof equipo !== 'undefined' && equipo && equipo.estado_operativo) ? equipo.estado_operativo : '' %>" required><br><br>
+
+        <button type="submit">
+            <%= (typeof accion !== 'undefined' && accion === 'editar') ? 'Guardar Cambios' : 'Crear Datos' %>
+        </button>
+
+        <a href="/equipos">cancelar</a>
+    </form>
+</body>
+</html>

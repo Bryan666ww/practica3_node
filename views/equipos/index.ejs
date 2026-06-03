@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIENDA de equipos</title>
+</head>
+<body>
+    <h1>TIENDA DE EQUIPOS</h1>
+    <a href="/equipos/nuevo">+ Nuevo Equipo</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tipo de Equipo</th>
+                <th>Marca</th>
+                <th>Número de Serie</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% equipos.forEach(equipo => { %>
+                <tr>
+                    
+                    <td><%= equipo.id %></td>
+                    <td><%= equipo.tipo_equipo %></td>
+                    <td><%= equipo.marca %></td>
+                    <td><%= equipo.numero_serie %></td>
+                    <td><%= equipo.estado_operativo %></td>
+                    <td>
+                        <a href="/equipos/editar/<%= equipo.id %>">Editar</a>
+                        <a href="/equipos/eliminar/<%= equipo.id %>" onclick="return confirm('Seguro papu?')">Eliminar</a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>
